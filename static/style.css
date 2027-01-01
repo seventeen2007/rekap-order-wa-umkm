@@ -1,0 +1,21 @@
+:root{--bg:#f4f6f5;--card:#fff;--ink:#1f2933;--muted:#667085;--brand:#128c7e;--brand2:#075e54;--line:#e3e8e6;--warn:#b54708;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+header{background:var(--brand2);color:#fff;padding:14px 16px}header .wrap{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:1.2rem}header h1 a{color:#fff;text-decoration:none}nav a{color:#d9fdd3;text-decoration:none;margin-left:14px;font-weight:600}
+main{max-width:1100px;margin:18px auto;padding:0 12px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:1.05rem;margin:0 0 12px}label{display:block;font-weight:600;font-size:.88rem;margin:8px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cfd8d5;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:170px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+button,.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}
+.btn.kecil,button.kecil{padding:5px 9px;font-size:.82rem}.btn.abu,button.abu{background:#e8eeec;color:var(--ink)}.btn.merah,button.merah{background:#fdecea;color:var(--bad)}
+.flash{background:#e7f8f1;border:1px solid #a6e3cb;padding:10px 14px;border-radius:8px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stat{background:#f6faf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:1.25rem}.stat span{color:var(--muted);font-size:.82rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.grid .lebar{grid-column:1/-1}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f1f5f3;white-space:nowrap}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}.badge.belum{background:#fff4e0;color:var(--warn)}.badge.lunas{background:#e6f6ee;color:#137a4b}.badge.kirim{background:#e7efff;color:#1d4ed8}
+.peringatan{background:#fff8eb;border-left:4px solid #f0b429;padding:6px 10px;margin:6px 0;font-size:.86rem;border-radius:4px}
+.preview{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:#fcfdfc}.preview h3{margin:0 0 6px;font-size:1rem}
+.item-row{display:grid;grid-template-columns:1fr 70px 110px;gap:6px;margin-bottom:6px}.inline{display:inline}form.inline{display:inline}
+.aksi{white-space:nowrap}.muted{color:var(--muted)}.kanan{text-align:right}footer{text-align:center;color:var(--muted);font-size:.84rem;padding:20px}footer a{color:var(--brand)}
+.filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
+@media (max-width:600px){.item-row{grid-template-columns:1fr 60px 90px}td,th{padding:6px}}
