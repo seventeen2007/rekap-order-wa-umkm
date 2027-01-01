@@ -1,0 +1,6 @@
+﻿ID,Tanggal,Nama,Telepon,Alamat,Item,Jumlah Item,Ongkir,Total,Status,Catatan
+1,2027-01-01,Budi,081322221111,Gresik,2x Kebab Jumbo @35000; 1x Es Teh @5000,3,8000,83000,Lunas,
+2,2027-01-01,Ani,,Jl. Veteran no 12 Surabaya,3x Kebab Jumbo @35000; 2x Brownies @25000,5,0,155000,Belum Bayar,pedas sedang
+3,2027-01-01,Dewi,,,4x Risoles @3000; 2x Es Jeruk @6000,6,0,24000,Dikirim,
+
+,,,,,,,TOTAL,262000,,

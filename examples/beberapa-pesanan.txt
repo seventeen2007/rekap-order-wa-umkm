@@ -1,0 +1,19 @@
+Nama: Budi
+No HP: 0813-2222-1111
+Order:
+- 2x Kebab Jumbo @35.000
+- 1x Es Teh 5rb
+Alamat: Gresik
+Ongkir: 8000
+Status: Lunas
+
+Nama: Ani
+Pesanan: Kebab Jumbo x3 35000, Brownies (2) 25k
+Alamat: Jl. Veteran no 12 Surabaya
+Catatan: pedas sedang
+Total: Rp155.000
+Status: belum bayar
+---
+[18.42, 1/1/2027] Dewi: Nama: Dewi
+[18.42, 1/1/2027] Dewi: Order: 4 pcs Risoles 3000 + 2 Es Jeruk 6000
+[18.43, 1/1/2027] Dewi: Status: dikirim
