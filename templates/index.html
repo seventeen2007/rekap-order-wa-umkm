@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% macro badge(status) %}<span class="badge {{ 'belum' if status == 'Belum Bayar' else ('lunas' if status == 'Lunas' else 'kirim') }}">{{ status }}</span>{% endmacro %}
+{% block content %}
+<section class="card">
+  <h2>Tempel chat pesanan WhatsApp</h2>
+  <form method="post" action="{{ url_for('pratinjau') }}">
+    <textarea name="teks" placeholder="Nama: Budi&#10;Order: 2x Kebab Jumbo 35000, 1x Es Teh 5000&#10;Alamat: Gresik&#10;Status: Lunas" required>{{ teks }}</textarea>
+    <div class="grid">
+      <div>
+        <label for="tanggal_default">Tanggal pesanan (jika tidak tertulis di chat)</label>
+        <input type="date" id="tanggal_default" name="tanggal" value="{{ hari_ini }}">
+      </div>
+    </div>
+    <button type="submit">Baca Pesanan</button>
+    <span class="muted">Bisa menempel beberapa pesanan sekaligus, pisahkan dengan baris kosong.</span>
+  </form>
+</section>
+
+{% if pratinjau is not none %}
+<section class="card">
+  <h2>Pratinjau hasil pembacaan ({{ pratinjau|length }} pesanan)</h2>
+  <p class="muted">Periksa dan perbaiki bila perlu, lalu simpan. Hilangkan centang untuk melewati pesanan.</p>
+  <form method="post" action="{{ url_for('simpan') }}">
+    <input type="hidden" name="jumlah" value="{{ pratinjau|length }}">
+    {% for o in pratinjau %}
+    {% set i = loop.index0 %}
+    <div class="preview">
+      <h3><label style="display:inline"><input type="checkbox" name="p{{ i }}-ikutkan" checked style="width:auto"> Pesanan {{ loop.index }}: {{ o.nama }}</label> · {{ o.total|rupiah }}</h3>
+      {% for w in o.peringatan %}<div class="peringatan">⚠️ {{ w }}</div>{% endfor %}
+      <input type="hidden" name="p{{ i }}-teks_asli" value="{{ o.teks_asli }}">
+      <div class="grid">
+        <div><label>Nama</label><input name="p{{ i }}-nama" value="{{ o.nama }}"></div>
+        <div><label>Telepon</label><input name="p{{ i }}-telepon" value="{{ o.telepon }}"></div>
+        <div><label>Tanggal</label><input type="date" name="p{{ i }}-tanggal" value="{{ o.tanggal }}"></div>
+        <div><label>Status</label><select name="p{{ i }}-status">{% for s in statuses %}<option {{ 'selected' if s == o.status }}>{{ s }}</option>{% endfor %}</select></div>
+        <div class="lebar"><label>Alamat</label><input name="p{{ i }}-alamat" value="{{ o.alamat }}"></div>
+        <div><label>Ongkir</label><input type="number" min="0" name="p{{ i }}-ongkir" value="{{ o.ongkir }}"></div>
+        <div><label>Catatan</label><input name="p{{ i }}-catatan" value="{{ o.catatan }}"></div>
+      </div>
+      <label>Item (nama, jumlah, harga satuan)</label>
+      {% for item in o.items %}
+      <div class="item-row">
+        <input name="p{{ i }}-item_nama" value="{{ item.nama }}" aria-label="Nama item">
+        <input type="number" min="1" name="p{{ i }}-item_qty" value="{{ item.qty }}" aria-label="Jumlah">
+        <input type="number" min="0" name="p{{ i }}-item_harga" value="{{ item.harga }}" aria-label="Harga satuan">
+      </div>
+      {% endfor %}
+      <div class="item-row">
+        <input name="p{{ i }}-item_nama" placeholder="+ item tambahan" aria-label="Nama item tambahan">
+        <input type="number" min="1" name="p{{ i }}-item_qty" value="1" aria-label="Jumlah">
+        <input type="number" min="0" name="p{{ i }}-item_harga" value="0" aria-label="Harga satuan">
+      </div>
+    </div>
+    {% endfor %}
+    <button type="submit">Simpan Pesanan</button>
+    <a class="btn abu" href="{{ url_for('index') }}">Batal</a>
+  </form>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>Ringkasan {{ 'tanggal ' + tanggal if tanggal else 'semua pesanan' }}</h2>
+  <div class="stats">
+    <div class="stat"><b>{{ ringkasan.jumlah_pesanan }}</b><span>Jumlah pesanan</span></div>
+    <div class="stat"><b>{{ ringkasan.total_penjualan|rupiah }}</b><span>Total penjualan</span></div>
+    <div class="stat"><b>{{ ringkasan.omzet_dibayar|rupiah }}</b><span>Sudah dibayar (Lunas + Dikirim)</span></div>
+    <div class="stat"><b>{{ ringkasan.belum_dibayar|rupiah }}</b><span>Belum dibayar</span></div>
+    <div class="stat"><b>{{ ringkasan.rata_rata|rupiah }}</b><span>Rata-rata per pesanan</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Daftar pesanan</h2>
+  <form method="get" action="{{ url_for('index') }}" class="filter">
+    <div><label for="f-tanggal">Tanggal</label><input type="date" id="f-tanggal" name="tanggal" value="{{ tanggal }}"></div>
+    <div><label for="f-status">Status</label><select id="f-status" name="status"><option value="">Semua status</option>{% for s in statuses %}<option {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}</select></div>
+    <div><label for="f-cari">Cari nama / telepon / alamat</label><input id="f-cari" name="cari" value="{{ cari }}"></div>
+    <div><button type="submit">Filter</button> <a class="btn abu" href="{{ url_for('index') }}">Reset</a></div>
+  </form>
+  <p>
+    <a class="btn" href="{{ url_for('ekspor', tanggal=tanggal, status=status, cari=cari) }}">⬇️ Ekspor CSV (Excel)</a>
+  </p>
+  {% if pesanan %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Tanggal</th><th>Pelanggan</th><th>Item</th><th class="kanan">Total</th><th>Status</th><th>Aksi</th></tr></thead>
+      <tbody>
+      {% for p in pesanan %}
+        <tr>
+          <td><a href="{{ url_for('detail', pesanan_id=p.id) }}">{{ p.id }}</a></td>
+          <td>{{ p.tanggal }}</td>
+          <td><strong>{{ p.nama }}</strong>{% if p.telepon %}<br><span class="muted">{{ p.telepon }}</span>{% endif %}{% if p.alamat %}<br><span class="muted">{{ p.alamat }}</span>{% endif %}</td>
+          <td>{% for i in p['items'] %}{{ i.qty }}x {{ i.nama }} <span class="muted">@{{ i.harga|rupiah }}</span><br>{% endfor %}{% if p.ongkir %}<span class="muted">Ongkir {{ p.ongkir|rupiah }}</span>{% endif %}</td>
+          <td class="kanan">{{ p.total|rupiah }}</td>
+          <td>
+            {{ badge(p.status) }}
+            <form method="post" action="{{ url_for('ubah_status', pesanan_id=p.id) }}" class="inline">
+              <input type="hidden" name="status" value="berikutnya">
+              <button type="submit" class="kecil abu" title="Belum Bayar → Lunas → Dikirim">Ganti</button>
+            </form>
+          </td>
+          <td class="aksi">
+            <a class="btn kecil abu" href="{{ url_for('edit', pesanan_id=p.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('hapus', pesanan_id=p.id) }}" class="inline" onsubmit="return confirm('Hapus pesanan #{{ p.id }}?')">
+              <button type="submit" class="kecil merah">Hapus</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">Belum ada pesanan untuk filter ini.</p>
+  {% endif %}
+</section>
+{% endblock %}

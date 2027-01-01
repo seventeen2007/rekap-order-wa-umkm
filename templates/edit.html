@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Edit Pesanan #{{ p.id }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Edit pesanan #{{ p.id }}</h2>
+  <form method="post">
+    <div class="grid">
+      <div><label>Nama</label><input name="nama" value="{{ p.nama }}"></div>
+      <div><label>Telepon</label><input name="telepon" value="{{ p.telepon }}"></div>
+      <div><label>Tanggal</label><input type="date" name="tanggal" value="{{ p.tanggal }}"></div>
+      <div><label>Status</label><select name="status">{% for s in statuses %}<option {{ 'selected' if s == p.status }}>{{ s }}</option>{% endfor %}</select></div>
+      <div class="lebar"><label>Alamat</label><input name="alamat" value="{{ p.alamat }}"></div>
+      <div><label>Ongkir</label><input type="number" min="0" name="ongkir" value="{{ p.ongkir }}"></div>
+      <div><label>Catatan</label><input name="catatan" value="{{ p.catatan }}"></div>
+    </div>
+    <label>Item (nama, jumlah, harga satuan)</label>
+    {% for i in p['items'] %}
+    <div class="item-row">
+      <input name="item_nama" value="{{ i.nama }}">
+      <input type="number" min="1" name="item_qty" value="{{ i.qty }}">
+      <input type="number" min="0" name="item_harga" value="{{ i.harga }}">
+    </div>
+    {% endfor %}
+    <div class="item-row">
+      <input name="item_nama" placeholder="+ item tambahan">
+      <input type="number" min="1" name="item_qty" value="1">
+      <input type="number" min="0" name="item_harga" value="0">
+    </div>
+    <button type="submit">Simpan Perubahan</button>
+    <a class="btn abu" href="{{ url_for('index') }}">Kembali</a>
+  </form>
+</section>
+{% endblock %}

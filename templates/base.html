@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Rekap Order WA UMKM{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1><a href="{{ url_for('index') }}">🧾 Rekap Order WA UMKM</a></h1>
+      <nav>
+        <a href="{{ url_for('index') }}">Pesanan</a>
+        <a href="{{ url_for('ringkasan') }}">Ringkasan Harian</a>
+        <a href="{{ url_for('ekspor') }}">Ekspor CSV</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Dibuat oleh <a href="https://github.com/seventeen2007">Alfin Nafiis Nasrullah</a> · <a href="https://katalog-digital.apps.grok.bot">Portofolio</a> · Lisensi MIT</footer>
+</body>
+</html>

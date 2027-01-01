@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Tidak ditemukan{% endblock %}
+{% block content %}
+<section class="card"><h2>Data tidak ditemukan</h2><p>Pesanan yang Anda cari tidak ada atau sudah dihapus.</p><a class="btn" href="{{ url_for('index') }}">Kembali ke daftar</a></section>
+{% endblock %}

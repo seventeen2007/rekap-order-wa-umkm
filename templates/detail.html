@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Pesanan #{{ p.id }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Pesanan #{{ p.id }} · {{ p.nama }}</h2>
+  <p><strong>Tanggal:</strong> {{ p.tanggal }}<br>
+     <strong>Telepon:</strong> {{ p.telepon or '-' }}<br>
+     <strong>Alamat:</strong> {{ p.alamat or '-' }}<br>
+     <strong>Status:</strong> {{ p.status }}<br>
+     <strong>Catatan:</strong> {{ p.catatan or '-' }}</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th class="kanan">Jumlah</th><th class="kanan">Harga</th><th class="kanan">Subtotal</th></tr></thead>
+      <tbody>
+      {% for i in p['items'] %}<tr><td>{{ i.nama }}</td><td class="kanan">{{ i.qty }}</td><td class="kanan">{{ i.harga|rupiah }}</td><td class="kanan">{{ i.subtotal|rupiah }}</td></tr>{% endfor %}
+      {% if p.ongkir %}<tr><td colspan="3">Ongkir</td><td class="kanan">{{ p.ongkir|rupiah }}</td></tr>{% endif %}
+      <tr><td colspan="3"><strong>Total</strong></td><td class="kanan"><strong>{{ p.total|rupiah }}</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  {% if p.teks_asli %}<h2 style="margin-top:14px">Teks chat asli</h2><pre style="white-space:pre-wrap;background:#f1f5f3;padding:10px;border-radius:8px">{{ p.teks_asli }}</pre>{% endif %}
+  <form method="post" action="{{ url_for('ubah_status', pesanan_id=p.id) }}" class="inline">
+    <select name="status" style="width:auto">{% for s in statuses %}<option {{ 'selected' if s == p.status }}>{{ s }}</option>{% endfor %}</select>
+    <button type="submit" class="kecil">Ubah Status</button>
+  </form>
+  <a class="btn abu" href="{{ url_for('edit', pesanan_id=p.id) }}">Edit</a>
+  <a class="btn abu" href="{{ url_for('index') }}">Kembali</a>
+</section>
+{% endblock %}

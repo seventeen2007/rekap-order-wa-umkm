@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Ringkasan Harian{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Ringkasan penjualan harian</h2>
+  <form method="get" class="filter">
+    <div><label>Dari tanggal</label><input type="date" name="dari" value="{{ dari }}"></div>
+    <div><label>Sampai tanggal</label><input type="date" name="sampai" value="{{ sampai }}"></div>
+    <div><button type="submit">Tampilkan</button> <a class="btn abu" href="{{ url_for('ringkasan') }}">Reset</a></div>
+  </form>
+  <div class="stats" style="margin-top:12px">
+    <div class="stat"><b>{{ total.jumlah_pesanan }}</b><span>Jumlah pesanan</span></div>
+    <div class="stat"><b>{{ total.total_penjualan|rupiah }}</b><span>Total penjualan</span></div>
+    <div class="stat"><b>{{ total.omzet_dibayar|rupiah }}</b><span>Sudah dibayar</span></div>
+    <div class="stat"><b>{{ total.belum_dibayar|rupiah }}</b><span>Belum dibayar</span></div>
+  </div>
+  <p><a class="btn" href="{{ url_for('ekspor_ringkasan', dari=dari, sampai=sampai) }}">⬇️ Ekspor ringkasan CSV</a></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tanggal</th><th class="kanan">Pesanan</th><th class="kanan">Total Penjualan</th><th class="kanan">Sudah Dibayar</th><th class="kanan">Belum Bayar</th><th></th></tr></thead>
+      <tbody>
+      {% for r in harian %}
+        <tr><td>{{ r.tanggal }}</td><td class="kanan">{{ r.jumlah_pesanan }}</td><td class="kanan">{{ r.total_penjualan|rupiah }}</td><td class="kanan">{{ r.omzet_dibayar|rupiah }}</td><td class="kanan">{{ r.belum_dibayar|rupiah }}</td><td><a href="{{ url_for('index', tanggal=r.tanggal) }}">Lihat</a> · <a href="{{ url_for('ekspor', tanggal=r.tanggal) }}">CSV</a></td></tr>
+      {% else %}
+        <tr><td colspan="6" class="muted">Belum ada data.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="card">
+  <h2>Produk terlaris</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Produk</th><th class="kanan">Terjual</th><th class="kanan">Omzet</th></tr></thead>
+      <tbody>
+      {% for p in total.produk_terlaris %}<tr><td>{{ p.nama }}</td><td class="kanan">{{ p.qty }}</td><td class="kanan">{{ p.omzet|rupiah }}</td></tr>{% else %}<tr><td colspan="3" class="muted">Belum ada data.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
